@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✦ ستوديو الكتابة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a96e;
+    --gold2: #a07840;
+    --bg: #0d0d14;
+    --bg2: #16162a;
+    --bg3: #1e1e3a;
+    --border: #2a2a4a;
+    --text: #e8dcc8;
+    --muted: #8a7a5a;
+    --dim: #5a5a7a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); font-family: 'Amiri', 'Georgia', serif; direction: rtl; color: var(--text); min-height: 100vh; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #1a1a2e; }
+  ::-webkit-scrollbar-thumb { background: #c9a96e55; border-radius: 3px; }
+
+  /* Header */
+  .header { background: linear-gradient(180deg,#1a1a2e,var(--bg)); border-bottom: 1px solid #2a2a4a22; padding: 20px 24px; position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px); }
+  .header-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+  .header h1 { font-size: 22px; color: var(--gold); font-weight: bold; }
+  .header p { font-size: 12px; color: var(--dim); margin-top: 2px; }
+  .header-stat { text-align: center; }
+  .header-stat .num { color: var(--gold); font-size: 22px; font-weight: bold; }
+  .header-stat .lbl { font-size: 11px; color: var(--dim); }
+
+  /* Tabs */
+  .tabs-wrap { border-bottom: 1px solid #1a1a2e; overflow-x: auto; background: var(--bg); scrollbar-width: none; }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+  .tabs { max-width: 960px; margin: 0 auto; display: flex; }
+  .tb { background: none; border: none; cursor: pointer; padding: 10px 14px; font-family: inherit; font-size: 12px; color: var(--muted); border-bottom: 2px solid transparent; transition: all .2s; white-space: nowrap; }
+  .tb:hover { color: var(--gold); }
+  .tb.on { color: var(--gold); border-bottom: 2px solid var(--gold); }
+
+  /* Main */
+  .main { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+
+  /* Cards */
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 14px; transition: border-color .2s; }
+  .card:hover { border-color: #c9a96e44; }
+
+  /* Buttons */
+  .bg { background: linear-gradient(135deg,var(--gold),var(--gold2)); color: #0d0d14; border: none; border-radius: 8px; padding: 8px 18px; font-family: inherit; font-size: 14px; font-weight: bold; cursor: pointer; transition: opacity .2s; }
+  .bg:hover { opacity: .85; }
+  .bg:disabled { opacity: .5; cursor: not-allowed; }
+  .ba { background: #1e2a1e; border: 1px solid #4a6a4a; color: #8ac98e; border-radius: 8px; padding: 8px 16px; font-family: inherit; font-size: 13px; cursor: pointer; transition: all .2s; }
+  .ba:hover { background: #2a3a2a; }
+  .ba:disabled { opacity: .5; cursor: not-allowed; }
+  .bgh { background: none; border: 1px solid var(--border); color: var(--muted); border-radius: 8px; padding: 6px 14px; font-family: inherit; font-size: 13px; cursor: pointer; transition: all .2s; }
+  .bgh:hover { border-color: var(--gold); color: var(--gold); }
+  .br { background: none; border: 1px solid #4a2a2a; color: #c96e6e; border-radius: 8px; padding: 6px 14px; font-family: inherit; font-size: 13px; cursor: pointer; transition: all .2s; }
+  .br:hover { background: #4a2a2a44; }
+
+  /* Form */
+  .inp { background: #0d0d1e; border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-family: inherit; font-size: 14px; padding: 8px 12px; width: 100%; outline: none; transition: border-color .2s; direction: rtl; }
+  .inp:focus { border-color: var(--gold); }
+  textarea.inp { resize: vertical; min-height: 80px; }
+  .lbl { font-size: 12px; color: var(--muted); margin-bottom: 4px; display: block; }
+  .fr { margin-bottom: 14px; }
+  .row { display: flex; gap: 10px; }
+  .row .fr { flex: 1; }
+
+  /* Misc */
+  .sh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+  .bdg { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 11px; }
+  .pb { background: #2a2a4a; border-radius: 4px; height: 6px; overflow: hidden; }
+  .pf { height: 100%; background: linear-gradient(90deg,var(--gold),var(--gold2)); border-radius: 4px; transition: width .3s; }
+
+  /* Modal */
+  .ov { position: fixed; inset: 0; background: #000c; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .md { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 28px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; direction: rtl; }
+  .md h3 { color: var(--gold); margin: 0 0 20px; font-size: 18px; }
+
+  /* Dictionary */
+  .dict-btn { display: flex; align-items: center; gap: 8px; background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; cursor: pointer; transition: all .2s; text-decoration: none; color: var(--text); font-family: inherit; font-size: 14px; width: 100%; margin-bottom: 10px; }
+  .dict-btn:hover { border-color: var(--gold); background: var(--bg3); }
+
+  /* Filter */
+  .flt-btn { background: none; border: 1px solid var(--border); color: var(--muted); border-radius: 20px; padding: 4px 14px; font-family: inherit; font-size: 12px; cursor: pointer; transition: all .2s; white-space: nowrap; margin: 0 4px 8px 0; }
+  .flt-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .flt-btn.on { background: #c9a96e22; border-color: var(--gold); color: var(--gold); }
+
+  /* Book table */
+  .book-grid { background: #16162a; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .book-head { display: grid; grid-template-columns: 40px 1fr auto auto; gap: 12px; padding: 10px 14px; background: var(--bg3); font-size: 12px; color: var(--dim); font-weight: bold; }
+  .book-row { display: grid; grid-template-columns: 40px 1fr auto auto; gap: 12px; align-items: center; padding: 10px 14px; border-top: 1px solid #1a1a2e; transition: background .15s; }
+  .book-row:hover { background: #16162a; }
+  .book-link { color: var(--gold); text-decoration: none; font-size: 12px; white-space: nowrap; border: 1px solid #c9a96e44; border-radius: 6px; padding: 3px 10px; transition: all .2s; }
+  .book-link:hover { background: #c9a96e22; }
+
+  /* Auto badge */
+  .auto-b { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 10px; background: #4a6a4a33; color: #8ac98e; margin-left: 8px; }
+  .manual-b { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 10px; background: #6e6a4a33; color: #c9c98e; margin-left: 8px; }
+
+  /* Empty */
+  .empty { text-align: center; padding: 48px 24px; color: #4a4a6a; }
+  .empty .icon { font-size: 40px; margin-bottom: 12px; }
+
+  /* Stars */
+  .star { cursor: pointer; font-size: 22px; transition: color .15s; }
+
+  /* Search bar */
+  .search-row { display: flex; gap: 10px; margin-bottom: 16px; }
+  .search-row .inp { flex: 1; font-size: 16px; }
+
+  select.inp { appearance: none; }
+
+  /* Loading */
+  .loading { background: var(--bg); min-height: 100vh; display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--gold); }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="loading">جاري التحميل…</div>
+</div>
+
+<script>
+// ===== DATA =====
+const TABS = [
+  { id: "finished", label: "✍️ كتاباتي المنتهية" },
+  { id: "drafts",   label: "💡 أفكار غير مكتملة" },
+  { id: "read",     label: "📖 قرأتها" },
+  { id: "unread",   label: "📚 لم أقرأها" },
+  { id: "exhibitions", label: "🗓️ معارض الجزائر" },
+  { id: "publishers",  label: "🏛️ دور النشر" },
+  { id: "dictionary",  label: "📘 القاموس العربي" },
+  { id: "top100",      label: "🏆 أفضل 100 كتاب" },
+];
+
+const DICT_SITES = [
+  { name: "المعاني",           url: "https://www.almaany.com/ar/dict/ar-ar/", icon: "📖" },
+  { name: "الوسيط",           url: "https://www.alwaseet-dict.com/?s=",       icon: "📕" },
+  { name: "لسان العرب",       url: "https://www.lesanarab.com/search?q=",     icon: "📚" },
+  { name: "معجم الغني",       url: "https://www.alghani.net/arabe-arabe/",    icon: "📗" },
+  { name: "قاموس عربي إنجليزي", url: "https://www.almaany.com/ar/dict/ar-en/", icon: "🌐" },
+];
+
+const TOP100 = [
+  {rank:1,title:"دون كيخوته",author:"ميغيل دي ثيربانتس",lang:"إسباني",google:"https://www.google.com/search?q=دون+كيخوته+تحميل+كتاب"},
+  {rank:2,title:"الجريمة والعقاب",author:"فيودور دوستويفسكي",lang:"روسي",google:"https://www.google.com/search?q=الجريمة+والعقاب+دوستويفسكي+تحميل"},
+  {rank:3,title:"الأخوة كارامازوف",author:"فيودور دوستويفسكي",lang:"روسي",google:"https://www.google.com/search?q=الأخوة+كارامازوف+تحميل+كتاب"},
+  {rank:4,title:"الحرب والسلام",author:"ليو تولستوي",lang:"روسي",google:"https://www.google.com/search?q=الحرب+والسلام+تولستوي+تحميل"},
+  {rank:5,title:"آنا كارينينا",author:"ليو تولستوي",lang:"روسي",google:"https://www.google.com/search?q=آنا+كارينينا+تحميل+كتاب"},
+  {rank:6,title:"مئة عام من العزلة",author:"غابرييل غارسيا ماركيز",lang:"إسباني",google:"https://www.google.com/search?q=مئة+عام+من+العزلة+تحميل"},
+  {rank:7,title:"موبي ديك",author:"هيرمان ملفيل",lang:"إنجليزي",google:"https://www.google.com/search?q=موبي+ديك+تحميل+كتاب"},
+  {rank:8,title:"مدام بوفاري",author:"غوستاف فلوبير",lang:"فرنسي",google:"https://www.google.com/search?q=مدام+بوفاري+فلوبير+تحميل"},
+  {rank:9,title:"البحث عن الزمن المفقود",author:"مارسيل بروست",lang:"فرنسي",google:"https://www.google.com/search?q=البحث+عن+الزمن+المفقود+تحميل"},
+  {rank:10,title:"الغريب",author:"ألبير كامو",lang:"فرنسي",google:"https://www.google.com/search?q=الغريب+ألبير+كامو+تحميل"},
+  {rank:11,title:"الطاعون",author:"ألبير كامو",lang:"فرنسي",google:"https://www.google.com/search?q=الطاعون+كامو+تحميل+كتاب"},
+  {rank:12,title:"1984",author:"جورج أورويل",lang:"إنجليزي",google:"https://www.google.com/search?q=1984+جورج+أورويل+تحميل"},
+  {rank:13,title:"مزرعة الحيوانات",author:"جورج أورويل",lang:"إنجليزي",google:"https://www.google.com/search?q=مزرعة+الحيوانات+أورويل+تحميل"},
+  {rank:14,title:"الشيخ والبحر",author:"إرنست همينغواي",lang:"إنجليزي",google:"https://www.google.com/search?q=الشيخ+والبحر+همينغواي+تحميل"},
+  {rank:15,title:"صوت الأمواج",author:"يوكيو ميشيما",lang:"ياباني",google:"https://www.google.com/search?q=صوت+الأمواج+ميشيما+تحميل"},
+  {rank:16,title:"عطيل",author:"وليام شكسبير",lang:"إنجليزي",google:"https://www.google.com/search?q=عطيل+شكسبير+تحميل"},
+  {rank:17,title:"هاملت",author:"وليام شكسبير",lang:"إنجليزي",google:"https://www.google.com/search?q=هاملت+شكسبير+تحميل"},
+  {rank:18,title:"الكوميديا الإلهية",author:"دانتي أليغييري",lang:"إيطالي",google:"https://www.google.com/search?q=الكوميديا+الإلهية+دانتي+تحميل"},
+  {rank:19,title:"البؤساء",author:"فيكتور هوغو",lang:"فرنسي",google:"https://www.google.com/search?q=البؤساء+فيكتور+هوغو+تحميل"},
+  {rank:20,title:"أحدب نوتردام",author:"فيكتور هوغو",lang:"فرنسي",google:"https://www.google.com/search?q=أحدب+نوتردام+هوغو+تحميل"},
+  {rank:21,title:"فاوست",author:"يوهان غوته",lang:"ألماني",google:"https://www.google.com/search?q=فاوست+غوته+تحميل+كتاب"},
+  {rank:22,title:"المحاكمة",author:"فرانز كافكا",lang:"ألماني",google:"https://www.google.com/search?q=المحاكمة+كافكا+تحميل"},
+  {rank:23,title:"المسخ",author:"فرانز كافكا",lang:"ألماني",google:"https://www.google.com/search?q=المسخ+كافكا+تحميل+كتاب"},
+  {rank:24,title:"الغابة النرويجية",author:"هاروكي موراكامي",lang:"ياباني",google:"https://www.google.com/search?q=الغابة+النرويجية+موراكامي+تحميل"},
+  {rank:25,title:"عالم صوفي",author:"يوستاين غاردر",lang:"نرويجي",google:"https://www.google.com/search?q=عالم+صوفي+غاردر+تحميل"},
+  {rank:26,title:"ألف شمس مشرقة",author:"خالد حسيني",lang:"إنجليزي",google:"https://www.google.com/search?q=ألف+شمس+مشرقة+حسيني+تحميل"},
+  {rank:27,title:"عازف الطائرة الورقية",author:"خالد حسيني",lang:"إنجليزي",google:"https://www.google.com/search?q=عازف+الطائرة+الورقية+تحميل"},
+  {rank:28,title:"الأمير الصغير",author:"أنطوان دو سانت إكزوبيري",lang:"فرنسي",google:"https://www.google.com/search?q=الأمير+الصغير+تحميل+كتاب"},
+  {rank:29,title:"الخيميائي",author:"باولو كويلو",lang:"برتغالي",google:"https://www.google.com/search?q=الخيميائي+كويلو+تحميل"},
+  {rank:30,title:"شفرة دافنشي",author:"دان براون",lang:"إنجليزي",google:"https://www.google.com/search?q=شفرة+دافنشي+تحميل+كتاب"},
+  {rank:31,title:"الحرافيش",author:"نجيب محفوظ",lang:"عربي",google:"https://www.google.com/search?q=الحرافيش+نجيب+محفوظ+تحميل"},
+  {rank:32,title:"أولاد حارتنا",author:"نجيب محفوظ",lang:"عربي",google:"https://www.google.com/search?q=أولاد+حارتنا+نجيب+محفوظ+تحميل"},
+  {rank:33,title:"ثلاثية القاهرة",author:"نجيب محفوظ",lang:"عربي",google:"https://www.google.com/search?q=ثلاثية+القاهرة+نجيب+محفوظ+تحميل"},
+  {rank:34,title:"موسم الهجرة إلى الشمال",author:"الطيب صالح",lang:"عربي",google:"https://www.google.com/search?q=موسم+الهجرة+إلى+الشمال+تحميل"},
+  {rank:35,title:"اللص والكلاب",author:"نجيب محفوظ",lang:"عربي",google:"https://www.google.com/search?q=اللص+والكلاب+نجيب+محفوظ+تحميل"},
+  {rank:36,title:"رجال في الشمس",author:"غسان كنفاني",lang:"عربي",google:"https://www.google.com/search?q=رجال+في+الشمس+كنفاني+تحميل"},
+  {rank:37,title:"نداء الطبيعة",author:"جاك لندن",lang:"إنجليزي",google:"https://www.google.com/search?q=نداء+الطبيعة+جاك+لندن+تحميل"},
+  {rank:38,title:"جزيرة الكنز",author:"روبرت لويس ستيفنسون",lang:"إنجليزي",google:"https://www.google.com/search?q=جزيرة+الكنز+ستيفنسون+تحميل"},
+  {rank:39,title:"أوليفر تويست",author:"تشارلز ديكنز",lang:"إنجليزي",google:"https://www.google.com/search?q=أوليفر+تويست+ديكنز+تحميل"},
+  {rank:40,title:"جين إير",author:"شارلوت برونتي",lang:"إنجليزي",google:"https://www.google.com/search?q=جين+إير+برونتي+تحميل"},
+  {rank:41,title:"كبرياء وتحامل",author:"جين أوستن",lang:"إنجليزي",google:"https://www.google.com/search?q=كبرياء+وتحامل+جين+أوستن+تحميل"},
+  {rank:42,title:"الكوميديا الإلهية",author:"دانتي",lang:"إيطالي",google:"https://www.google.com/search?q=دانتي+تحميل+كتاب"},
+  {rank:43,title:"دراكولا",author:"برام ستوكر",lang:"إنجليزي",google:"https://www.google.com/search?q=دراكولا+ستوكر+تحميل+كتاب"},
+  {rank:44,title:"فرانكشتاين",author:"ماري شيلي",lang:"إنجليزي",google:"https://www.google.com/search?q=فرانكشتاين+ماري+شيلي+تحميل"},
+  {rank:45,title:"رحلات غليفر",author:"جوناثان سويفت",lang:"إنجليزي",google:"https://www.google.com/search?q=رحلات+غليفر+سويفت+تحميل"},
+  {rank:46,title:"أمي",author:"مكسيم غوركي",lang:"روسي",google:"https://www.google.com/search?q=أمي+مكسيم+غوركي+تحميل"},
+  {rank:47,title:"حكاية الجارية",author:"مارغريت آتوود",lang:"إنجليزي",google:"https://www.google.com/search?q=حكاية+الجارية+آتوود+تحميل"},
+  {rank:48,title:"سيد الخواتم",author:"ج. ر. ر. تولكين",lang:"إنجليزي",google:"https://www.google.com/search?q=سيد+الخواتم+تولكين+تحميل"},
+  {rank:49,title:"الهوبيت",author:"ج. ر. ر. تولكين",lang:"إنجليزي",google:"https://www.google.com/search?q=الهوبيت+تولكين+تحميل+كتاب"},
+  {rank:50,title:"عطر",author:"باتريك زوسكيند",lang:"ألماني",google:"https://www.google.com/search?q=عطر+باتريك+زوسكيند+تحميل"},
+  {rank:51,title:"اسم الوردة",author:"أمبرتو إيكو",lang:"إيطالي",google:"https://www.google.com/search?q=اسم+الوردة+إيكو+تحميل"},
+  {rank:52,title:"مدن الملح",author:"عبد الرحمن منيف",lang:"عربي",google:"https://www.google.com/search?q=مدن+الملح+منيف+تحميل"},
+  {rank:53,title:"شرق المتوسط",author:"عبد الرحمن منيف",lang:"عربي",google:"https://www.google.com/search?q=شرق+المتوسط+منيف+تحميل"},
+  {rank:54,title:"الزيني بركات",author:"جمال الغيطاني",lang:"عربي",google:"https://www.google.com/search?q=الزيني+بركات+الغيطاني+تحميل"},
+  {rank:55,title:"بيت الأرواح",author:"إيزابيل الليندي",lang:"إسباني",google:"https://www.google.com/search?q=بيت+الأرواح+الليندي+تحميل"},
+  {rank:56,title:"جرمنال",author:"إميل زولا",lang:"فرنسي",google:"https://www.google.com/search?q=جرمنال+زولا+تحميل+كتاب"},
+  {rank:57,title:"عشرة هنود صغار",author:"أغاثا كريستي",lang:"إنجليزي",google:"https://www.google.com/search?q=عشرة+هنود+صغار+كريستي+تحميل"},
+  {rank:58,title:"عمارة يعقوبيان",author:"علاء الأسواني",lang:"عربي",google:"https://www.google.com/search?q=عمارة+يعقوبيان+الأسواني+تحميل"},
+  {rank:59,title:"طشاري",author:"إنعام كجه جي",lang:"عربي",google:"https://www.google.com/search?q=طشاري+إنعام+كجه+جي+تحميل"},
+  {rank:60,title:"سمرقند",author:"أمين معلوف",lang:"عربي/فرنسي",google:"https://www.google.com/search?q=سمرقند+أمين+معلوف+تحميل"},
+  {rank:61,title:"ليون الأفريقي",author:"أمين معلوف",lang:"عربي/فرنسي",google:"https://www.google.com/search?q=ليون+الأفريقي+معلوف+تحميل"},
+  {rank:62,title:"صخرة طانيوس",author:"أمين معلوف",lang:"عربي/فرنسي",google:"https://www.google.com/search?q=صخرة+طانيوس+معلوف+تحميل"},
+  {rank:63,title:"ذاكرة الجسد",author:"أحلام مستغانمي",lang:"عربي",google:"https://www.google.com/search?q=ذاكرة+الجسد+مستغانمي+تحميل"},
+  {rank:64,title:"فوضى الحواس",author:"أحلام مستغانمي",lang:"عربي",google:"https://www.google.com/search?q=فوضى+الحواس+مستغانمي+تحميل"},
+  {rank:65,title:"عابر سرير",author:"أحلام مستغانمي",lang:"عربي",google:"https://www.google.com/search?q=عابر+سرير+مستغانمي+تحميل"},
+  {rank:66,title:"الدار الكبيرة",author:"محمد ديب",lang:"جزائري",google:"https://www.google.com/search?q=الدار+الكبيرة+محمد+ديب+تحميل"},
+  {rank:67,title:"نجمة",author:"كاتب ياسين",lang:"جزائري",google:"https://www.google.com/search?q=نجمة+كاتب+ياسين+تحميل"},
+  {rank:68,title:"ريح الجنوب",author:"مولود فرعون",lang:"جزائري",google:"https://www.google.com/search?q=مولود+فرعون+تحميل+كتاب"},
+  {rank:69,title:"ابن الفقير",author:"مولود فرعون",lang:"جزائري",google:"https://www.google.com/search?q=ابن+الفقير+مولود+فرعون+تحميل"},
+  {rank:70,title:"الحمراء والسوداء",author:"ستاندال",lang:"فرنسي",google:"https://www.google.com/search?q=الحمراء+والسوداء+ستاندال+تحميل"},
+  {rank:71,title:"ماكبث",author:"وليام شكسبير",lang:"إنجليزي",google:"https://www.google.com/search?q=ماكبث+شكسبير+تحميل"},
+  {rank:72,title:"الإلياذة",author:"هوميروس",lang:"يوناني",google:"https://www.google.com/search?q=الإلياذة+هوميروس+تحميل"},
+  {rank:73,title:"الأوديسة",author:"هوميروس",lang:"يوناني",google:"https://www.google.com/search?q=الأوديسة+هوميروس+تحميل"},
+  {rank:74,title:"عناقيد الغضب",author:"جون شتاينبك",lang:"إنجليزي",google:"https://www.google.com/search?q=عناقيد+الغضب+شتاينبك+تحميل"},
+  {rank:75,title:"الغابة النرويجية",author:"هاروكي موراكامي",lang:"ياباني",google:"https://www.google.com/search?q=الغابة+النرويجية+موراكامي+تحميل"},
+  {rank:76,title:"مرتفعات الريح",author:"إيميلي برونتي",lang:"إنجليزي",google:"https://www.google.com/search?q=مرتفعات+الريح+برونتي+تحميل"},
+  {rank:77,title:"إحساس وعاطفة",author:"جين أوستن",lang:"إنجليزي",google:"https://www.google.com/search?q=إحساس+وعاطفة+جين+أوستن+تحميل"},
+  {rank:78,title:"روبنسون كروزو",author:"دانيال ديفو",lang:"إنجليزي",google:"https://www.google.com/search?q=روبنسون+كروزو+تحميل+كتاب"},
+  {rank:79,title:"الصخب والعنف",author:"وليام فوكنر",lang:"إنجليزي",google:"https://www.google.com/search?q=الصخب+والعنف+فوكنر+تحميل"},
+  {rank:80,title:"قصة مدينتين",author:"تشارلز ديكنز",lang:"إنجليزي",google:"https://www.google.com/search?q=قصة+مدينتين+ديكنز+تحميل"},
+  {rank:81,title:"أبناء وعشاق",author:"د. هـ. لورنس",lang:"إنجليزي",google:"https://www.google.com/search?q=أبناء+وعشاق+لورنس+تحميل"},
+  {rank:82,title:"لعبة إندر",author:"أورسون سكوت كارد",lang:"إنجليزي",google:"https://www.google.com/search?q=لعبة+إندر+تحميل+كتاب"},
+  {rank:83,title:"البندول",author:"أمبرتو إيكو",lang:"إيطالي",google:"https://www.google.com/search?q=بندول+فوكو+إيكو+تحميل"},
+  {rank:84,title:"هاري بوتر وحجر الفيلسوف",author:"ج. ك. رولينغ",lang:"إنجليزي",google:"https://www.google.com/search?q=هاري+بوتر+تحميل+كتاب"},
+  {rank:85,title:"تيريز راكان",author:"إميل زولا",lang:"فرنسي",google:"https://www.google.com/search?q=تيريز+راكان+زولا+تحميل"},
+  {rank:86,title:"ولدت هناك ولدت هنا",author:"مريد البرغوثي",lang:"عربي",google:"https://www.google.com/search?q=ولدت+هناك+ولدت+هنا+البرغوثي+تحميل"},
+  {rank:87,title:"عالم صوفي",author:"يوستاين غاردر",lang:"نرويجي",google:"https://www.google.com/search?q=عالم+صوفي+غاردر+تحميل"},
+  {rank:88,title:"صاحب الظل الطويل",author:"جين ويبستر",lang:"إنجليزي",google:"https://www.google.com/search?q=صاحب+الظل+الطويل+تحميل"},
+  {rank:89,title:"ألف شمس مشرقة",author:"خالد حسيني",lang:"إنجليزي",google:"https://www.google.com/search?q=ألف+شمس+مشرقة+تحميل"},
+  {rank:90,title:"طيور سبتمبر",author:"حنان الشيخ",lang:"عربي",google:"https://www.google.com/search?q=حنان+الشيخ+تحميل+كتاب"},
+  {rank:91,title:"لأجل علاء",author:"علاء الأسواني",lang:"عربي",google:"https://www.google.com/search?q=علاء+الأسواني+تحميل+كتاب"},
+  {rank:92,title:"أنا عائشة",author:"مي التلمساني",lang:"عربي",google:"https://www.google.com/search?q=مي+التلمساني+تحميل+كتاب"},
+  {rank:93,title:"شازار",author:"ميلوراد بافيتش",lang:"صربي",google:"https://www.google.com/search?q=شازار+بافيتش+تحميل+كتاب"},
+  {rank:94,title:"جريمة في قصر الحمراء",author:"كارلوس رويث ثافون",lang:"إسباني",google:"https://www.google.com/search?q=ظل+الريح+ثافون+تحميل"},
+  {rank:95,title:"لا تبك يا حبيبي",author:"آلان باتون",lang:"إنجليزي",google:"https://www.google.com/search?q=ابك+أيها+البلد+الحبيب+تحميل"},
+  {rank:96,title:"البؤساء الصغار",author:"لويزا ماي ألكوت",lang:"إنجليزي",google:"https://www.google.com/search?q=النساء+الصغيرات+ألكوت+تحميل"},
+  {rank:97,title:"الشرق والغرب",author:"رديارد كيبلينغ",lang:"إنجليزي",google:"https://www.google.com/search?q=رديارد+كيبلينغ+تحميل+كتاب"},
+  {rank:98,title:"المدرسة الرهيبة",author:"رولد دال",lang:"إنجليزي",google:"https://www.google.com/search?q=رولد+دال+تحميل+كتاب"},
+  {rank:99,title:"عالم جديد شجاع",author:"أولدوس هكسلي",lang:"إنجليزي",google:"https://www.google.com/search?q=عالم+جديد+شجاع+هكسلي+تحميل"},
+  {rank:100,title:"الخيميائي",author:"باولو كويلو",lang:"برتغالي",google:"https://www.google.com/search?q=الخيميائي+كويلو+تحميل"},
+];
+
+const PUBLISHERS_DEFAULT = [
+  {id:"p1",name:"منشورات البرزخ",wilaya:"الجزائر العاصمة",speciality:"رواية وأدب",website:"www.barzakh.net",notes:"من أبرز دور نشر الرواية الجزائرية",auto:true},
+  {id:"p2",name:"دار هومة",wilaya:"الجزائر العاصمة",speciality:"أدب وعلوم إنسانية",website:"",notes:"",auto:true},
+  {id:"p3",name:"منشورات الشهاب",wilaya:"الجزائر العاصمة",speciality:"أدب وكتاب جامعي",website:"",notes:"تأسست 1989",auto:true},
+  {id:"p4",name:"دار القصبة للنشر",wilaya:"الجزائر العاصمة",speciality:"أدب وعلوم",website:"",notes:"",auto:true},
+  {id:"p5",name:"منشورات دحلب",wilaya:"الجزائر العاصمة",speciality:"أدب وثقافة",website:"",notes:"",auto:true},
+  {id:"p6",name:"منشورات حبر",wilaya:"الجزائر العاصمة",speciality:"رواية متخصصة",website:"",notes:"متخصصة في الرواية العربية",auto:true},
+  {id:"p7",name:"دار الهدى للطباعة والنشر",wilaya:"عين مليلة - أم البواقي",speciality:"كتاب تعليمي وأدب",website:"",notes:"من أبرز دور النشر في شرق الجزائر",auto:true},
+  {id:"p8",name:"ديوان المطبوعات الجامعية",wilaya:"الجزائر العاصمة",speciality:"كتاب جامعي وعلمي",website:"",notes:"الدار الجامعية الرسمية",auto:true},
+  {id:"p9",name:"دار الغرب للنشر والتوزيع",wilaya:"وهران",speciality:"أدب وعلوم",website:"",notes:"",auto:true},
+  {id:"p10",name:"دار الأمل للطباعة والنشر",wilaya:"تيزي وزو",speciality:"ثقافة أمازيغية وأدب",website:"",notes:"",auto:true},
+];
+
+const EXHIBITIONS_DEFAULT = [
+  {id:"e1",name:"معرض الجزائر الدولي للكتاب (SILA)",city:"الجزائر العاصمة",date:"أكتوبر 2025",venue:"قصر المعارض - الصنوبر البحري",notes:"أكبر معرض كتاب في أفريقيا",auto:true},
+  {id:"e2",name:"معرض سطيف للكتاب",city:"سطيف",date:"مارس 2025",venue:"قصر الثقافة محمد العيد آل خليفة",notes:"",auto:true},
+  {id:"e3",name:"معرض وهران للكتاب",city:"وهران",date:"أبريل 2025",venue:"قصر الثقافة",notes:"",auto:true},
+  {id:"e4",name:"معرض قسنطينة للكتاب",city:"قسنطينة",date:"نوفمبر 2025",venue:"قصر الثقافة مالك حداد",notes:"",auto:true},
+  {id:"e5",name:"معرض باتنة للكتاب",city:"باتنة",date:"مايو 2025",venue:"دار الثقافة",notes:"",auto:true},
+  {id:"e6",name:"معرض تلمسان للكتاب",city:"تلمسان",date:"ديسمبر 2025",venue:"قصر الثقافة",notes:"",auto:true},
+];
+
+// ===== STATE =====
+let state = {
+  tab: "finished",
+  finished: [], drafts: [], read: [], unread: [],
+  exhibitions: JSON.parse(JSON.stringify(EXHIBITIONS_DEFAULT)),
+  publishers: JSON.parse(JSON.stringify(PUBLISHERS_DEFAULT)),
+  modal: null,
+  dictWord: "",
+  bookFilter: "الكل",
+  bookSearch: "",
+  autoFetchingEx: false,
+  autoFetchingPub: false,
+};
+
+function loadLS(key, fallback) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+}
+function saveLS(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
+
+function initState() {
+  state.finished   = loadLS("ws_finished", []);
+  state.drafts     = loadLS("ws_drafts", []);
+  state.read       = loadLS("ws_read", []);
+  state.unread     = loadLS("ws_unread", []);
+  state.exhibitions= loadLS("ws_exhibitions", JSON.parse(JSON.stringify(EXHIBITIONS_DEFAULT)));
+  state.publishers = loadLS("ws_publishers", JSON.parse(JSON.stringify(PUBLISHERS_DEFAULT)));
+}
+
+function saveAll() {
+  saveLS("ws_finished", state.finished);
+  saveLS("ws_drafts", state.drafts);
+  saveLS("ws_read", state.read);
+  saveLS("ws_unread", state.unread);
+  saveLS("ws_exhibitions", state.exhibitions);
+  saveLS("ws_publishers", state.publishers);
+}
+
+function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+
+function getList(t) {
+  if (t==="finished") return state.finished;
+  if (t==="drafts") return state.drafts;
+  if (t==="read") return state.read;
+  if (t==="unread") return state.unread;
+  if (t==="exhibitions") return state.exhibitions;
+  if (t==="publishers") return state.publishers;
+  return [];
+}
+function setList(t, v) {
+  if (t==="finished") state.finished=v;
+  else if (t==="drafts") state.drafts=v;
+  else if (t==="read") state.read=v;
+  else if (t==="unread") state.unread=v;
+  else if (t==="exhibitions") state.exhibitions=v;
+  else if (t==="publishers") state.publishers=v;
+  saveAll(); render();
+}
+
+function emptyItem(t) {
+  if (t==="finished") return {id:genId(),title:"",genre:"",date:"",pages:"",notes:"",fileName:""};
+  if (t==="drafts")   return {id:genId(),title:"",type:"",progress:0,notes:"",lastEdited:""};
+  if (t==="read")     return {id:genId(),title:"",author:"",genre:"",rating:5,review:"",dateRead:""};
+  if (t==="unread")   return {id:genId(),title:"",author:"",genre:"",priority:"عادي",notes:""};
+  if (t==="exhibitions") return {id:genId(),name:"",city:"",date:"",venue:"",notes:"",auto:false};
+  if (t==="publishers")  return {id:genId(),name:"",wilaya:"",speciality:"",website:"",notes:"",auto:false};
+}
+
+// ===== RENDER =====
+function render() {
+  const total = state.finished.length + state.drafts.length + state.read.length + state.unread.length;
+
+  const LANGS = ["الكل","عربي","جزائري","فرنسي","روسي","إنجليزي","إسباني","ألماني","إيطالي","ياباني","أخرى"];
+  const filteredBooks = TOP100.filter(b => {
+    const known = ["عربي","جزائري","فرنسي","روسي","إنجليزي","إسباني","ألماني","إيطالي","ياباني"];
+    const lm = state.bookFilter==="الكل" || b.lang===state.bookFilter || (state.bookFilter==="أخرى" && !known.includes(b.lang));
+    const sm = !state.bookSearch || b.title.includes(state.bookSearch) || b.author.includes(state.bookSearch);
+    return lm && sm;
+  });
+
+  document.getElementById("app").innerHTML = `
+    <div class="header">
+      <div class="header-inner">
+        <div>
+          <h1>✦ ستوديو الكتابة</h1>
+          <p>مساحتك الخاصة للكتابة والقراءة</p>
+        </div>
+        <div class="header-stat">
+          <div class="num">${total}</div>
+          <div class="lbl">إجمالي السجلات</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs-wrap">
+      <div class="tabs">
+        ${TABS.map(t=>`<button class="tb${state.tab===t.id?" on":""}" onclick="setTab('${t.id}')">${t.label}</button>`).join("")}
+      </div>
+    </div>
+
+    <div class="main">
+      ${renderTab()}
+    </div>
+
+    ${state.modal ? renderModal() : ""}
+  `;
+}
+
+function renderTab() {
+  const t = state.tab;
+  if (t==="finished")    return renderFinished();
+  if (t==="drafts")      return renderDrafts();
+  if (t==="read")        return renderRead();
+  if (t==="unread")      return renderUnread();
+  if (t==="exhibitions") return renderExhibitions();
+  if (t==="publishers")  return renderPublishers();
+  if (t==="dictionary")  return renderDictionary();
+  if (t==="top100")      return renderTop100();
+  return "";
+}
+
+function card(content) { return `<div class="card">${content}</div>`; }
+function empty(icon,text) { return `<div class="empty"><div class="icon">${icon}</div><p>${text}</p></div>`; }
+function autoBadge(auto) { return auto ? `<span class="auto-b">تلقائي</span>` : `<span class="manual-b">يدوي</span>`; }
+function actionBtns(tab, id) { return `<div style="display:flex;gap:8px;margin-right:12px"><button class="bgh" onclick="openEdit('${tab}','${id}')">تعديل</button><button class="br" onclick="delItem('${tab}','${id}')">حذف</button></div>`; }
+
+function renderFinished() {
+  return `<div class="sh"><h2 style="color:var(--gold);font-size:18px">كتاباتي المنتهية</h2><button class="bg" onclick="openAdd('finished')">+ إضافة عمل</button></div>
+  ${state.finished.length===0 ? empty("✍️","أضف أول عمل مكتمل!") : state.finished.map(item=>card(`
+    <div style="display:flex;justify-content:space-between">
+      <div style="flex:1">
+        <div style="font-size:17px;color:var(--text);font-weight:bold;margin-bottom:6px">${item.title||"بدون عنوان"}</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+          ${item.genre?`<span class="bdg" style="background:#c9a96e22;color:var(--gold)">${item.genre}</span>`:""}
+          ${item.date?`<span style="font-size:12px;color:var(--dim)">📅 ${item.date}</span>`:""}
+          ${item.pages?`<span style="font-size:12px;color:var(--dim)">📄 ${item.pages} صفحة</span>`:""}
+        </div>
+        ${item.notes?`<p style="margin:0;font-size:13px;color:var(--muted);line-height:1.6">${item.notes}</p>`:""}
+        ${item.fileName?`<div style="margin-top:6px;font-size:12px;color:#5a5a8a">📎 ${item.fileName}</div>`:""}
+      </div>
+      ${actionBtns("finished",item.id)}
+    </div>
+  `)).join("")}`;
+}
+
+function renderDrafts() {
+  return `<div class="sh"><h2 style="color:var(--gold);font-size:18px">الأفكار والكتب غير المكتملة</h2><button class="bg" onclick="openAdd('drafts')">+ إضافة فكرة</button></div>
+  ${state.drafts.length===0 ? empty("💡","أضف أفكارك ومشاريعك!") : state.drafts.map(item=>card(`
+    <div style="display:flex;justify-content:space-between">
+      <div style="flex:1">
+        <div style="font-size:17px;color:var(--text);font-weight:bold;margin-bottom:6px">${item.title||"بدون عنوان"}</div>
+        <div style="display:flex;gap:10px;margin-bottom:10px">
+          ${item.type?`<span class="bdg" style="background:#6e8ac922;color:#8aaac9">${item.type}</span>`:""}
+          ${item.lastEdited?`<span style="font-size:12px;color:var(--dim)">آخر تعديل: ${item.lastEdited}</span>`:""}
+        </div>
+        <div style="margin-bottom:6px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:4px"><span>التقدم</span><span>${item.progress||0}%</span></div>
+          <div class="pb"><div class="pf" style="width:${item.progress||0}%"></div></div>
+        </div>
+        ${item.notes?`<p style="margin:0;font-size:13px;color:var(--muted);line-height:1.6">${item.notes}</p>`:""}
+      </div>
+      ${actionBtns("drafts",item.id)}
+    </div>
+  `)).join("")}`;
+}
+
+function renderRead() {
+  return `<div class="sh"><h2 style="color:var(--gold);font-size:18px">الروايات التي قرأتها</h2><button class="bg" onclick="openAdd('read')">+ إضافة</button></div>
+  ${state.read.length===0 ? empty("📖","أضف الروايات التي أتممت قراءتها!") : state.read.map(item=>card(`
+    <div style="display:flex;justify-content:space-between">
+      <div style="flex:1">
+        <div style="font-size:17px;color:var(--text);font-weight:bold;margin-bottom:4px">${item.title||"بدون عنوان"}</div>
+        ${item.author?`<div style="font-size:13px;color:var(--muted);margin-bottom:6px">✒️ ${item.author}</div>`:""}
+        <div style="display:flex;gap:10px;margin-bottom:6px;flex-wrap:wrap">
+          ${item.genre?`<span class="bdg" style="background:#6ec97222;color:#8ac98e">${item.genre}</span>`:""}
+          ${item.dateRead?`<span style="font-size:12px;color:var(--dim)">📅 ${item.dateRead}</span>`:""}
+          <span style="font-size:14px;color:var(--gold)">${"★".repeat(item.rating||0)}${"☆".repeat(5-(item.rating||0))}</span>
+        </div>
+        ${item.review?`<p style="margin:0;font-size:13px;color:var(--muted);line-height:1.6;border-right:2px solid #c9a96e44;padding-right:10px">${item.review}</p>`:""}
+      </div>
+      ${actionBtns("read",item.id)}
+    </div>
+  `)).join("")}`;
+}
+
+function renderUnread() {
+  return `<div class="sh"><h2 style="color:var(--gold);font-size:18px">الروايات التي لم أقرأها</h2><button class="bg" onclick="openAdd('unread')">+ إضافة</button></div>
+  ${state.unread.length===0 ? empty("📚","أضف الروايات التي تريد قراءتها!") : state.unread.map(item=>card(`
+    <div style="display:flex;justify-content:space-between">
+      <div style="flex:1">
+        <div style="font-size:17px;color:var(--text);font-weight:bold;margin-bottom:4px">${item.title||"بدون عنوان"}</div>
+        ${item.author?`<div style="font-size:13px;color:var(--muted);margin-bottom:6px">✒️ ${item.author}</div>`:""}
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          ${item.genre?`<span class="bdg" style="background:#c96e6e22;color:#c9a9a9">${item.genre}</span>`:""}
+          <span class="bdg" style="background:${item.priority==="عاجل"?"#c96e6e33":item.priority==="مهم"?"#c9a96e33":"#2a2a4a"};color:${item.priority==="عاجل"?"#c96e6e":item.priority==="مهم"?"#c9a96e":"#6a6a8a"}">${item.priority||"عادي"}</span>
+        </div>
+        ${item.notes?`<p style="margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.6">${item.notes}</p>`:""}
+      </div>
+      ${actionBtns("unread",item.id)}
+    </div>
+  `)).join("")}`;
+}
+
+function renderExhibitions() {
+  return `<div class="sh">
+    <h2 style="color:var(--gold);font-size:18px">معارض الكتاب في الجزائر</h2>
+    <div style="display:flex;gap:8px">
+      <button class="ba" onclick="autoFetchEx()" ${state.autoFetchingEx?"disabled":""} id="btnEx">${state.autoFetchingEx?"⏳ جاري…":"🔄 تحديث تلقائي"}</button>
+      <button class="bg" onclick="openAdd('exhibitions')">+ يدوي</button>
+    </div>
+  </div>
+  ${state.exhibitions.map(item=>card(`
+    <div style="display:flex;justify-content:space-between">
+      <div style="flex:1">
+        <div style="font-size:17px;color:var(--text);font-weight:bold;margin-bottom:6px">${autoBadge(item.auto)}${item.name}</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:6px">
+          <span style="font-size:13px;color:var(--muted)">📍 ${item.city}</span>
+          <span style="font-size:13px;color:var(--gold)">🗓️ ${item.date}</span>
+        </div>
+        ${item.venue?`<div style="font-size:13px;color:var(--dim)">🏛️ ${item.venue}</div>`:""}
+        ${item.notes?`<p style="margin:4px 0 0;font-size:13px;color:var(--muted)">${item.notes}</p>`:""}
+      </div>
+      ${actionBtns("exhibitions",item.id)}
+    </div>
+  `)).join("")}`;
+}
+
+function renderPublishers() {
+  return `<div class="sh">
+    <h2 style="color:var(--gold);font-size:18px">دور النشر الجزائرية</h2>
+    <div style="display:flex;gap:8px">
+      <button class="ba" onclick="autoFetchPub()" ${state.autoFetchingPub?"disabled":""} id="btnPub">${state.autoFetchingPub?"⏳ جاري…":"🔄 تحديث تلقائي"}</button>
+      <button class="bg" onclick="openAdd('publishers')">+ يدوي</button>
+    </div>
+  </div>
+  ${state.publishers.map(item=>card(`
+    <div style="display:flex;justify-content:space-between">
+      <div style="flex:1">
+        <div style="font-size:17px;color:var(--text);font-weight:bold;margin-bottom:6px">${autoBadge(item.auto)}${item.name}</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:6px">
+          <span style="font-size:13px;color:#8ac98e">📍 ${item.wilaya}</span>
+          ${item.speciality?`<span class="bdg" style="background:#c9a96e22;color:var(--gold)">${item.speciality}</span>`:""}
+        </div>
+        ${item.website?`<div style="font-size:13px;color:#5a5a9a">🌐 ${item.website}</div>`:""}
+        ${item.notes?`<p style="margin:4px 0 0;font-size:13px;color:var(--muted)">${item.notes}</p>`:""}
+      </div>
+      ${actionBtns("publishers",item.id)}
+    </div>
+  `)).join("")}`;
+}
+
+function renderDictionary() {
+  return `<div>
+    <h2 style="margin:0 0 6px;color:var(--gold);font-size:18px">📘 القاموس العربي</h2>
+    <p style="font-size:13px;color:var(--dim);margin-bottom:20px">اكتب الكلمة واضغط بحث للانتقال مباشرة للقاموس</p>
+    <div style="display:flex;gap:10px;margin-bottom:24px">
+      <input class="inp" style="flex:1;font-size:16px" placeholder="اكتب كلمة للبحث عن معناها…" value="${state.dictWord}" id="dictInput" oninput="state.dictWord=this.value" onkeydown="if(event.key==='Enter'&&this.value.trim())window.open('https://www.almaany.com/ar/dict/ar-ar/'+encodeURIComponent(this.value.trim())+'/_blank')">
+      <button class="bg" onclick="if(state.dictWord.trim())window.open('https://www.almaany.com/ar/dict/ar-ar/'+encodeURIComponent(state.dictWord.trim())+'/','_blank')">🔍 بحث</button>
+    </div>
+    <h3 style="color:var(--muted);font-size:15px;margin-bottom:14px">القواميس المتاحة — اختر ما تريد:</h3>
+    ${DICT_SITES.map(s=>`<a class="dict-btn" href="${state.dictWord.trim()?s.url+encodeURIComponent(state.dictWord.trim()):s.url}" target="_blank">
+      <span style="font-size:20px">${s.icon}</span>
+      <div style="flex:1"><div style="font-weight:bold;color:var(--gold)">${s.name}</div><div style="font-size:12px;color:var(--dim);margin-top:2px">${s.url}</div></div>
+      <span style="font-size:12px;color:#4a4a6a">افتح ↗</span>
+    </a>`).join("")}
+    <p style="font-size:12px;color:#3a3a5a;margin-top:16px;text-align:center">💡 اكتب الكلمة أولاً ثم اختر القاموس للبحث المباشر فيه</p>
+  </div>`;
+}
+
+function renderTop100() {
+  const LANGS = ["الكل","عربي","جزائري","فرنسي","روسي","إنجليزي","إسباني","ألماني","إيطالي","ياباني","أخرى"];
+  const known = ["عربي","جزائري","فرنسي","روسي","إنجليزي","إسباني","ألماني","إيطالي","ياباني"];
+  const filtered = TOP100.filter(b=>{
+    const lm = state.bookFilter==="الكل"||b.lang===state.bookFilter||(state.bookFilter==="أخرى"&&!known.includes(b.lang));
+    const sm = !state.bookSearch||b.title.includes(state.bookSearch)||b.author.includes(state.bookSearch);
+    return lm&&sm;
+  });
+  return `<div>
+    <h2 style="margin:0 0 6px;color:var(--gold);font-size:18px">🏆 أفضل 100 كتاب في العالم</h2>
+    <p style="font-size:13px;color:var(--dim);margin-bottom:16px">قائمة تشمل روايات عالمية وعربية وجزائرية</p>
+    <div class="search-row">
+      <input class="inp" placeholder="ابحث بالعنوان أو المؤلف…" value="${state.bookSearch}" oninput="state.bookSearch=this.value;render()">
+    </div>
+    <div style="margin-bottom:16px">${LANGS.map(l=>`<button class="flt-btn${state.bookFilter===l?" on":""}" onclick="state.bookFilter='${l}';render()">${l}</button>`).join("")}</div>
+    <div class="book-grid">
+      <div class="book-head"><span>#</span><span>الكتاب</span><span>اللغة</span><span>رابط</span></div>
+      ${filtered.map(b=>`<div class="book-row">
+        <span style="color:var(--gold);font-weight:bold;font-size:13px">${b.rank}</span>
+        <div><div style="font-size:14px;color:var(--text);font-weight:bold">${b.title}</div><div style="font-size:12px;color:var(--muted)">✒️ ${b.author}</div></div>
+        <span class="bdg" style="background:${["عربي","جزائري"].includes(b.lang)?"#c9a96e22":"#2a2a4a"};color:${["عربي","جزائري"].includes(b.lang)?"var(--gold)":"#6a6a8a"};font-size:11px">${b.lang}</span>
+        <a class="book-link" href="${b.google}" target="_blank">بحث ↗</a>
+      </div>`).join("")}
+      ${filtered.length===0?`<div style="padding:24px;text-align:center;color:#4a4a6a">لا توجد نتائج</div>`:""}
+    </div>
+    <p style="font-size:12px;color:#3a3a5a;margin-top:12px;text-align:center">الروابط توجهك مباشرة لبحث Google عن كل كتاب</p>
+  </div>`;
+}
+
+// ===== MODAL =====
+function renderModal() {
+  const m = state.modal;
+  const tab = m.tab;
+  const item = m.item;
+  const tabLabel = TABS.find(t=>t.id===tab)?.label||"";
+
+  let fields = "";
+  if (tab==="finished") fields = `
+    <div class="fr"><label class="lbl">العنوان</label><input class="inp" value="${item.title||""}" oninput="state.modal.item.title=this.value"></div>
+    <div class="fr"><label class="lbl">النوع الأدبي</label><input class="inp" value="${item.genre||""}" placeholder="رواية / قصة / شعر…" oninput="state.modal.item.genre=this.value"></div>
+    <div class="row">
+      <div class="fr"><label class="lbl">تاريخ الإنجاز</label><input class="inp" type="date" value="${item.date||""}" oninput="state.modal.item.date=this.value"></div>
+      <div class="fr"><label class="lbl">عدد الصفحات</label><input class="inp" type="number" value="${item.pages||""}" oninput="state.modal.item.pages=this.value"></div>
+    </div>
+    <div class="fr"><label class="lbl">ملاحظات</label><textarea class="inp" oninput="state.modal.item.notes=this.value">${item.notes||""}</textarea></div>`;
+
+  if (tab==="drafts") fields = `
+    <div class="fr"><label class="lbl">العنوان / الفكرة</label><input class="inp" value="${item.title||""}" oninput="state.modal.item.title=this.value"></div>
+    <div class="fr"><label class="lbl">النوع</label><input class="inp" value="${item.type||""}" placeholder="رواية / مقالة…" oninput="state.modal.item.type=this.value"></div>
+    <div class="fr"><label class="lbl">نسبة التقدم: <span id="progVal">${item.progress||0}</span>%</label><input type="range" min="0" max="100" value="${item.progress||0}" oninput="state.modal.item.progress=+this.value;document.getElementById('progVal').textContent=this.value" style="width:100%;accent-color:var(--gold)"></div>
+    <div class="fr"><label class="lbl">آخر تعديل</label><input class="inp" type="date" value="${item.lastEdited||""}" oninput="state.modal.item.lastEdited=this.value"></div>
+    <div class="fr"><label class="lbl">ملاحظات</label><textarea class="inp" oninput="state.modal.item.notes=this.value">${item.notes||""}</textarea></div>`;
+
+  if (tab==="read") fields = `
+    <div class="fr"><label class="lbl">عنوان الرواية</label><input class="inp" value="${item.title||""}" oninput="state.modal.item.title=this.value"></div>
+    <div class="fr"><label class="lbl">المؤلف</label><input class="inp" value="${item.author||""}" oninput="state.modal.item.author=this.value"></div>
+    <div class="row">
+      <div class="fr"><label class="lbl">الجنس الأدبي</label><input class="inp" value="${item.genre||""}" oninput="state.modal.item.genre=this.value"></div>
+      <div class="fr"><label class="lbl">تاريخ القراءة</label><input class="inp" type="date" value="${item.dateRead||""}" oninput="state.modal.item.dateRead=this.value"></div>
+    </div>
+    <div class="fr"><label class="lbl">التقييم</label><div>${[1,2,3,4,5].map(n=>`<span class="star" onclick="state.modal.item.rating=${n};render()" style="color:${n<=(item.rating||0)?"var(--gold)":"#3a3a5a"}">★</span>`).join("")}</div></div>
+    <div class="fr"><label class="lbl">مراجعتي</label><textarea class="inp" oninput="state.modal.item.review=this.value">${item.review||""}</textarea></div>`;
+
+  if (tab==="unread") fields = `
+    <div class="fr"><label class="lbl">عنوان الرواية</label><input class="inp" value="${item.title||""}" oninput="state.modal.item.title=this.value"></div>
+    <div class="fr"><label class="lbl">المؤلف</label><input class="inp" value="${item.author||""}" oninput="state.modal.item.author=this.value"></div>
+    <div class="fr"><label class="lbl">الجنس الأدبي</label><input class="inp" value="${item.genre||""}" oninput="state.modal.item.genre=this.value"></div>
+    <div class="fr"><label class="lbl">الأولوية</label><select class="inp" onchange="state.modal.item.priority=this.value">
+      ${["عاجل","مهم","عادي"].map(p=>`<option ${item.priority===p?"selected":""}>${p}</option>`).join("")}
+    </select></div>
+    <div class="fr"><label class="lbl">ملاحظات</label><textarea class="inp" oninput="state.modal.item.notes=this.value">${item.notes||""}</textarea></div>`;
+
+  if (tab==="exhibitions") fields = `
+    <div class="fr"><label class="lbl">اسم المعرض</label><input class="inp" value="${item.name||""}" oninput="state.modal.item.name=this.value"></div>
+    <div class="row">
+      <div class="fr"><label class="lbl">المدينة</label><input class="inp" value="${item.city||""}" oninput="state.modal.item.city=this.value"></div>
+      <div class="fr"><label class="lbl">التاريخ</label><input class="inp" value="${item.date||""}" oninput="state.modal.item.date=this.value"></div>
+    </div>
+    <div class="fr"><label class="lbl">المكان</label><input class="inp" value="${item.venue||""}" oninput="state.modal.item.venue=this.value"></div>
+    <div class="fr"><label class="lbl">ملاحظات</label><textarea class="inp" oninput="state.modal.item.notes=this.value">${item.notes||""}</textarea></div>`;
+
+  if (tab==="publishers") fields = `
+    <div class="fr"><label class="lbl">اسم دار النشر</label><input class="inp" value="${item.name||""}" oninput="state.modal.item.name=this.value"></div>
+    <div class="fr"><label class="lbl">الولاية</label><input class="inp" value="${item.wilaya||""}" placeholder="مثال: سطيف، الجزائر العاصمة…" oninput="state.modal.item.wilaya=this.value"></div>
+    <div class="fr"><label class="lbl">التخصص</label><input class="inp" value="${item.speciality||""}" oninput="state.modal.item.speciality=this.value"></div>
+    <div class="fr"><label class="lbl">الموقع الإلكتروني</label><input class="inp" value="${item.website||""}" oninput="state.modal.item.website=this.value"></div>
+    <div class="fr"><label class="lbl">ملاحظات</label><textarea class="inp" oninput="state.modal.item.notes=this.value">${item.notes||""}</textarea></div>`;
+
+  return `<div class="ov" onclick="closeModal(event)">
+    <div class="md" onclick="event.stopPropagation()">
+      <h3>${m.mode==="add"?"إضافة":"تعديل"} — ${tabLabel}</h3>
+      ${fields}
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px">
+        <button class="bgh" onclick="state.modal=null;render()">إلغاء</button>
+        <button class="bg" onclick="saveItem()">💾 حفظ</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ===== ACTIONS =====
+function setTab(t) { state.tab=t; render(); }
+function openAdd(t) { state.modal={mode:"add",tab:t,item:emptyItem(t)}; render(); }
+function openEdit(t,id) { const item=getList(t).find(i=>i.id===id); if(item){state.modal={mode:"edit",tab:t,item:{...item}};render();} }
+function closeModal(e) { if(e.target.classList.contains("ov")){state.modal=null;render();} }
+function delItem(t,id) { if(confirm("هل تريد الحذف؟")){setList(t,getList(t).filter(i=>i.id!==id));} }
+function saveItem() {
+  const m=state.modal;
+  const list=getList(m.tab);
+  if(m.mode==="add") setList(m.tab,[...list,m.item]);
+  else setList(m.tab,list.map(i=>i.id===m.item.id?m.item:i));
+  state.modal=null; render();
+}
+
+async function autoFetchEx() {
+  state.autoFetchingEx=true; render();
+  try {
+    const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,
+        system:"أجب فقط بـ JSON صالح. الشكل: [{\"name\":\"...\",\"city\":\"...\",\"date\":\"...\",\"venue\":\"...\",\"notes\":\"...\"}]",
+        messages:[{role:"user",content:"معارض كتاب جزائرية جديدة 2025-2026. JSON فقط."}]})});
+    const data=await res.json();
+    const items=JSON.parse((data.content?.[0]?.text||"[]").replace(/```json|```/g,"").trim());
+    const names=new Set(state.exhibitions.map(e=>e.name.trim().toLowerCase()));
+    state.exhibitions=[...state.exhibitions,...items.filter(e=>!names.has(e.name.trim().toLowerCase())).map(e=>({...e,id:genId(),auto:true}))];
+    saveAll();
+  } catch { alert("تعذّر جلب المعارض."); }
+  state.autoFetchingEx=false; render();
+}
+
+async function autoFetchPub() {
+  state.autoFetchingPub=true; render();
+  try {
+    const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,
+        system:"أجب فقط بـ JSON صالح. الشكل: [{\"name\":\"...\",\"wilaya\":\"...\",\"speciality\":\"...\",\"website\":\"...\",\"notes\":\"...\"}]",
+        messages:[{role:"user",content:"دور نشر جزائرية جديدة من ولايات مختلفة. JSON فقط."}]})});
+    const data=await res.json();
+    const items=JSON.parse((data.content?.[0]?.text||"[]").replace(/```json|```/g,"").trim());
+    const names=new Set(state.publishers.map(p=>p.name.trim().toLowerCase()));
+    state.publishers=[...state.publishers,...items.filter(p=>!names.has(p.name.trim().toLowerCase())).map(p=>({...p,id:genId(),auto:true}))];
+    saveAll();
+  } catch { alert("تعذّر جلب دور النشر."); }
+  state.autoFetchingPub=false; render();
+}
+
+// ===== INIT =====
+initState();
+render();
+</script>
+</body>
+</html>
